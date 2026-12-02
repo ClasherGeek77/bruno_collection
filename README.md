@@ -88,6 +88,14 @@ bru run reqres -r --env local --env-var base_url=http://localhost:8000
 
 report files: `--reporter-junit out.xml` or `--reporter-html out.html` (options listed by `bru run --help`; not run here).
 
+## moving between Bruno and Postman
+
+this collection is the source; the Postman collection is generated from it, and both directions are one command (run from the `postman_collection` repository, https://github.com/ClasherGeek77/postman_collection):
+
+- Bruno to Postman: `python3 scripts/port.py` regenerates the Postman JSON from these `.bru` files.
+- Postman to Bruno: `node scripts/to_bruno.js` turns the Postman JSON back into `.bru` files.
+- `./scripts/roundtrip_check.sh` runs both collections against the clone and says SAME when the counts match (29 requests, 60 tests passed).
+
 ## how to read the code
 
 - `bruno.json`: marks the folder as a collection.
